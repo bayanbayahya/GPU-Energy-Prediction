@@ -1,0 +1,5 @@
+Rule,Verdict,n_jobs,best_ml,best_baseline,MAPE_best_ml,MAPE_best_baseline,MAPE_reduction_pct,MAE_diff_kwh,ci_low,ci_high,n_star_best_ml,n_star_rule_calibrated,MAPE_two_step
+H7,partly supported,3090.0,xgboost,early_power_rule,81.36,99.0,17.81,-0.317,-0.366,-0.269,,,
+H8,partly supported,,xgboost,early_power_rule,112.04,121.65,7.9,-0.454,-0.596,-0.338,,,
+H9,partly supported,,xgboost,,,,,,,,50.0,200.0,
+H11,partly supported,,xgboost,,81.36,,,0.01,-0.006,0.028,,,79.39

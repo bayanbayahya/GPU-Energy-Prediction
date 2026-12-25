@@ -1,0 +1,14 @@
+model,all,bert,distilbert,inception,resnet,unet,vgg
+early_power_rule,,,,,,,
+early_power_rule_cal,,,,,,,
+family_average,,,,,,,
+global_median,,,,,,,
+mlp,,,,,,,
+mlp_uncal,,,,,,,
+random_forest,,,,50.0,100.0,,50.0
+random_forest_uncal,,,,,,,
+ridge,100.0,,,,,,
+ridge_uncal,,,,,,,
+two_step,,,,,200.0,,
+xgboost,,,,50.0,50.0,,
+xgboost_uncal,,,,,,,

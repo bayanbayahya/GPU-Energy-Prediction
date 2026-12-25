@@ -1,0 +1,1 @@
+The prior 12-hour experiment and planning-period analyses are superseded for the main manuscript. Original packages are retained separately by the authors. The 12-hour window had 249 eligible jobs; 24 hours had 33; three days or more had none. The final analysis uses four windows and the 1,485-job common cohort.

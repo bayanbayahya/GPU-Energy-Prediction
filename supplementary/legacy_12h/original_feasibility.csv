@@ -1,0 +1,7 @@
+window,window_minutes,eligible_jobs,share_of_3090_pct,families,jobs_per_family,variants,total_runtime_h_min,total_runtime_h_p10,total_runtime_h_median,total_runtime_h_p90,total_runtime_h_max,remaining_h_p10,remaining_h_median,remaining_h_p90,coverage_median,coverage_p10,completeness_median,R1_min_jobs,R2_families,R3_coverage,feasible,status
+10 minutes,10,3090,100.0,6,"{""unet"": 1239, ""vgg"": 560, ""inception"": 484, ""resnet"": 451, ""bert"": 185, ""distilbert"": 171}",22,0.5,0.7833333333333333,2.875,11.016666666666667,43.36666666666667,0.6166666666666667,2.7083333333333335,10.85,1.0,1.0,0.9356666666666665,True,True,True,True,EXECUTED
+12 hours,720,249,8.058252427184467,5,"{""unet"": 125, ""vgg"": 64, ""inception"": 38, ""resnet"": 19, ""bert"": 3}",20,12.016666666666667,12.866666666666667,19.533333333333335,24.89666666666667,43.36666666666667,0.8666666666666667,7.533333333333333,12.896666666666668,1.0,1.0,0.9368113425925927,True,True,True,True,EXECUTED
+3 days,4320,0,0.0,0,{},0,,,,,,,,,,,,False,False,False,False,NOT EXECUTED (insufficient data)
+7 days,10080,0,0.0,0,{},0,,,,,,,,,,,,False,False,False,False,NOT EXECUTED (insufficient data)
+14 days,20160,0,0.0,0,{},0,,,,,,,,,,,,False,False,False,False,NOT EXECUTED (insufficient data)
+30 days,43200,0,0.0,0,{},0,,,,,,,,,,,,False,False,False,False,NOT EXECUTED (insufficient data)

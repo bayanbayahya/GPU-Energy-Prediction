@@ -1,0 +1,28 @@
+{
+ "rows": 2203183,
+ "jobs": 3107,
+ "jobs_per_family": {
+  "bert": 186,
+  "distilbert": 171,
+  "inception": 484,
+  "resnet": 454,
+  "unet": 1252,
+  "vgg": 560
+ },
+ "gpu_series": 12061,
+ "canonical_sha256": "08256cbeee12fabd370e259904448d8a3e2dfdc62536e5f1d0e00bb0c2dbd0f5",
+ "columns": [
+  "job",
+  "file",
+  "gpu_index",
+  "minute",
+  "power_w",
+  "util_gpu",
+  "util_mem",
+  "mem_used",
+  "temp",
+  "n_readings",
+  "family",
+  "model"
+ ]
+}

@@ -1,0 +1,16 @@
+# Documentation of the fixed settings implemented in experiment_3_observation_windows/run_experiment.py.
+windows_minutes: [10, 30, 60, 180]
+common_min_minutes_exclusive: 180
+n_seeds: 5
+n_folds: 5
+inner_calibration_folds: 3
+n_boot: 2000
+hyperparameter_search: false
+fleet_days: 30
+fleet_sizes: [10, 50, 200]
+n_sim: 1000
+ridge: {alpha: 10}
+random_forest: {n_estimators: 100, max_depth: 8, min_samples_leaf: 5, max_features: 0.7}
+xgboost: {n_estimators: 100, max_depth: 3, learning_rate: 0.05, min_child_weight: 3, subsample: 0.8, colsample_bytree: 0.8}
+mlp: {hidden_layer_sizes: [32, 16], alpha: 0.001, learning_rate_init: 0.003, early_stopping: true, max_iter: 500}
+two_step: same XGBoost settings; log remaining duration target

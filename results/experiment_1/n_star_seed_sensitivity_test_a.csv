@@ -1,0 +1,14 @@
+model,seed0/draw0,seed1/draw0,seed2/draw0,seed3/draw0,seed4/draw0,seed_mean/draw0,seed_mean/draw1,seed_mean/draw2,seed_mean/draw3,seed_mean/draw4
+early_power_rule,,,,,,,,,,
+early_power_rule_cal,100.0,200.0,200.0,200.0,200.0,200.0,200.0,200.0,200.0,200.0
+family_average,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0
+global_median,,,,,,,,,,
+mlp,100.0,100.0,50.0,100.0,50.0,50.0,100.0,50.0,100.0,100.0
+mlp_uncal,,,,,,,,,,
+random_forest,50.0,50.0,100.0,100.0,100.0,100.0,50.0,50.0,50.0,100.0
+random_forest_uncal,,,,,,,,,,
+ridge,100.0,100.0,100.0,100.0,100.0,100.0,100.0,50.0,100.0,100.0
+ridge_uncal,,,,,,,,,,
+two_step,100.0,50.0,50.0,100.0,50.0,100.0,50.0,50.0,50.0,50.0
+xgboost,50.0,50.0,50.0,50.0,100.0,50.0,50.0,50.0,50.0,50.0
+xgboost_uncal,,,,,,,,,,

@@ -1,0 +1,7 @@
+family,jobs
+unet,558
+vgg,374
+inception,286
+resnet,217
+bert,31
+distilbert,19

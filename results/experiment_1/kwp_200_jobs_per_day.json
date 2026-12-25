@@ -1,0 +1,12 @@
+{
+ "jobs_per_day": 200,
+ "daily_gpu_kwh": 345.0092646437323,
+ "psh_holyoke": 3.8408219178082192,
+ "psh_jeddah": 5.92709589041096,
+ "kwp_holyoke_pue1.2": 134.74040401772126,
+ "kwp_holyoke_pue1.4": 157.1971380206748,
+ "kwp_holyoke_pue1.6": 179.65387202362834,
+ "kwp_jeddah_pue1.2": 87.31323173003639,
+ "kwp_jeddah_pue1.4": 101.86543701837579,
+ "kwp_jeddah_pue1.6": 116.41764230671518
+}

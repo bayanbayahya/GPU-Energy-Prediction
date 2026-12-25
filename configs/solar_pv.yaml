@@ -1,0 +1,12 @@
+# PV sizing. Formula: kWp = PUE x mean daily GPU energy / (peak sun hours x performance ratio).
+pue: 1.4
+pue_sensitivity: [1.2, 1.4, 1.6]
+performance_ratio: 0.8
+reference_jobs_per_day: 200
+sites:
+  holyoke: {latitude: 42.2043, longitude: -72.6162, timezone: "America/New_York"}
+  jeddah: {latitude: 21.5433, longitude: 39.1728, timezone: "Asia/Riyadh"}
+irradiance_year: 2021
+exp3_fleet_sizes: [10, 50, 200]
+exp3_n_sim: 1000
+exp3_days: 30

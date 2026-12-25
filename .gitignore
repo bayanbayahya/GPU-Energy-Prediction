@@ -1,0 +1,15 @@
+# Licensed data (MIT Supercloud Dataset, CC BY-NC-ND 4.0): never commit
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+# Job-level outputs derived from the licensed data
+results/*/restricted/
+results_smoke/
+# Python and notebooks
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+venv/

@@ -1,0 +1,21 @@
+{
+ "n_jobs": 3090,
+ "MAPE": {
+  "early_power_rule": 99.0,
+  "known_later_power": 102.22,
+  "known_run_time": 4.14
+ },
+ "MAPE_reduction_known_run_time_pct": 95.8,
+ "MAPE_reduction_known_later_power_pct": -3.2,
+ "early_to_later_power_ratio_median": 0.973,
+ "early_to_later_power_ratio_p10_p90": [
+  0.934,
+  1.002
+ ],
+ "true_to_family_median_run_time_p10_p90": [
+  0.264,
+  4.148
+ ],
+ "verdict_H4": "supported",
+ "note": "known_later_power and known_run_time use information unavailable at prediction time (diagnostic only)"
+}

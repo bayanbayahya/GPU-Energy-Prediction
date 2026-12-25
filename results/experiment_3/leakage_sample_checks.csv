@@ -1,0 +1,5 @@
+window_min,jobs_checked,truncation_mismatches,max_cached_feature_abs_difference
+10,72,0,0.0
+30,72,0,0.0
+60,72,0,0.0
+180,72,0,0.0

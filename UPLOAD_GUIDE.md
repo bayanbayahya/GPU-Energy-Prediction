@@ -1,0 +1,2 @@
+# Manual upload guide
+Extract this ZIP, create a new empty GitHub repository, and upload the contents of GPU-Energy-Prediction (not the enclosing folder) after reviewing `README.md`, `LICENSE`, `data/README.md` and the limitations. Do not upload any `restricted/` folders, raw/processed data, private audit archive or credentials. Suggested initial commit: `Add reproducible GPU energy prediction experiments`. No remote changes are made by any provided script.

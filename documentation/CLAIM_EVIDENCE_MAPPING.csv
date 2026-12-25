@@ -1,0 +1,18 @@
+question,claim,source,filter_or_field,generation_code
+RQ1,Test A MAE 1.18 to 0.87 kWh; MAPE 99.0 to 81.4%,results/experiment_1/summary_all_tests.csv,"Test A, early_power_rule, xgboost",experiments/experiment_1_generalization/run.py
+RQ1,"XGBoost MAPE 112.0% Test C, 143.1% Test B",results/experiment_1/summary_all_tests.csv,"xgboost, Test C/B",experiments/experiment_1_generalization/run.py
+RQ1,Paired MAE intervals and 20% original target,results/experiment_1/preset_rules.json,"H7,H8,H11",experiments/experiment_1_generalization/run.py
+RQ1,Pooled and family-level bias,results/experiment_1/test_b_cancellation.csv,ridge,experiments/experiment_1_generalization/run.py
+RQ2,"MAPE 99.0,102.2,4.14%",results/experiment_2/scenario_summary.csv,all three diagnostic scenarios,experiments/experiment_2_prediction_limitations/run.py
+RQ2,Diagnostic paired intervals,results/experiment_2/scenario_bootstrap.csv,"known_later_power,known_run_time",experiments/experiment_2_prediction_limitations/run.py
+RQ3,"1,485 common jobs; coverage; observed energy",results/experiment_3/coverage.csv,all four windows,experiments/experiment_3_observation_windows/verify_results.py
+RQ3,Five-method window MAE and XGB MAPE,results/experiment_3/fixed_per_seed_metrics.csv,"comparison=extended, group model/window, mean across seeds",experiments/experiment_3_observation_windows/summarize.py
+RQ3,Paired main and same-target intervals,results/experiment_3/paired_mean_seed_errors.csv,baseline_10min and early_same_target,experiments/experiment_3_observation_windows/verify_results.py
+RQ3,"84.88–86.24% at 10 jobs/day, ~100% at larger fleets",results/experiment_3/pv_mean_seed_metrics.csv,"model=xgboost; jobs_per_day=10,50,200",experiments/experiment_3_observation_windows/verify_results.py
+PV,99% at 50 jobs/day; original familiar fleet,results/experiment_1/fleet_all.csv.gz,"Test A, seed_mean, draw_seed=0, data mix, random, all",experiments/experiment_1_generalization/run.py
+PV,"345 kWh/day, 157/102 kWp",results/experiment_1/kwp_200_jobs_per_day.json,200 jobs/day,experiments/experiment_1_generalization/run.py
+PV,Unseen-family and workload-shift sensitivity,results/experiment_1/fleet_all.csv.gz,Test B per family; Test A shifted scenarios,experiments/experiment_1_generalization/run.py
+Integrity,"288 sample truncation checks, zero mismatches",results/experiment_3/leakage_sample_checks.csv,72 jobs at each window,experiments/experiment_3_observation_windows/verify_results.py
+RQ1,"Model size, training and prediction time in Table I",results/cost_benchmark/model_costs.csv,all nine methods,experiments/cost_benchmark/benchmark_costs.py
+RQ3,"Two-step same-target gains at 30 and 60 min, about 2%",results/experiment_3/paired_mean_seed_errors.csv,"two_step, early_same_target",experiments/experiment_3_observation_windows/summarize.py
+Integrity,Experiment 3 repeated; mean MAE within about 0.004 kWh with newer versions,results/experiment_3/RERUNS.md,both rerun folders,experiments/experiment_3_observation_windows/run.py
