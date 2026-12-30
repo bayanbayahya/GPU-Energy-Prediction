@@ -1,3 +1,21 @@
+# Versions used for Experiments 1 and 2 (Python 3.13.18). For Experiment 3 use requirements-experiment3.txt
+numpy==2.5.3
+pandas==3.0.5
+scipy==1.18.1
+scikit-learn==1.9.1
+xgboost==3.4.1
+matplotlib==3.11.2
+PyYAML==6.0.3
+pytest==9.1.1
+tabulate==0.10.0
+# data download
+boto3==1.45.6
+requests==2.34.2
+# notebooks
+nbformat==5.11.1
+nbconvert==7.17.2
+ipykernel==7.4.0
+
+# Web app (streamlit_app.py)
 streamlit==1.69.0
-pandas==3.1.2
 altair==6.4.0

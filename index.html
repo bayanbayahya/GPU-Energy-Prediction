@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPU Energy Prediction for Solar Energy Planning in AI Data Centers</title>
+<meta name="description" content="Can the first ten minutes of a GPU job help size a solar system?">
+<style>
+:root{--ink:#17302e;--soft:#52676a;--teal:#087f78;--line:#d5e0de;--tint:#eef5f3}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header{background:var(--ink);color:#fff;padding:56px 0 48px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.15;margin:0 0 14px;text-wrap:balance}
+header p{margin:0 0 8px;color:#d3e2df;max-width:65ch}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.links a{background:#fff;color:var(--ink);text-decoration:none;font-weight:600;padding:9px 16px;border-radius:6px}
+.links a:hover{background:#cfe8e3}
+a:focus-visible{outline:3px solid #e9a23b;outline-offset:2px}
+section{padding:38px 0;border-bottom:1px solid var(--line)}
+h2{font-size:27px;line-height:1.25;margin:0 0 12px}
+h3{font-size:19px;margin:28px 0 6px}
+p,li{max-width:70ch}
+img{max-width:100%;height:auto;display:block;margin:18px 0 8px}
+.small{max-width:560px;width:100%}
+.note,figcaption{color:var(--soft);font-size:15px}
+figure{margin:0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px;margin:14px 0;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+thead th{background:var(--tint)}
+section a{color:var(--teal)}
+footer{padding:28px 0 48px;color:var(--soft);font-size:15px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>GPU Energy Prediction for Solar Energy Planning in AI Data Centers</h1>
+<p>Bayan Bayahya and Mayan Bashehab, supervised by Dr. Naila Marir<br>Effat College of Engineering, Effat University, Jeddah</p>
+<nav class="links" aria-label="Project links">
+<a href="paper.pdf">Paper</a>
+<a href="https://github.com/bayanbayahya/GPU-Energy-Prediction">Code</a>
+<a href="slides.pdf">Slides</a>
+<a href="https://gpu-energy-prediction-s5nthqejqeylji7knrxiks.streamlit.app/">Interactive demo</a>
+</nav>
+</div></header>
+<main class="wrap">
+<section>
+<h2>The problem</h2>
+<p>A solar system has to be sized for the energy it will supply. For AI training this is hard, because nobody knows in advance how much energy a job will use. We ask whether the first ten minutes of a GPU job are enough to estimate the rest, and whether those estimates are good enough to size a solar system.</p>
+<ol>
+<li><strong>New work:</strong> do the predictions still hold for unseen jobs, model variants and model families?</li>
+<li><strong>Source of error:</strong> is the main difficulty the power a job draws, or how long it runs?</li>
+<li><strong>Solar planning:</strong> how reliable is the solar size for a group of jobs, and does watching a job for longer help?</li>
+</ol>
+</section>
+<section>
+<h2>The method</h2>
+<p>We use 3,090 training jobs from the MIT SuperCloud dataset, covering 22 model variants in six families: BERT, DistilBERT, Inception, ResNet, U-Net and VGG. From the first ten minutes we take 13 measurements, such as power, GPU use, memory and temperature.</p>
+<figure><img src="pipeline.png" alt="Six-step research workflow, from GPU measurements to solar sizing"><figcaption>The research workflow.</figcaption></figure>
+<ul>
+<li><strong>Nine methods:</strong> four simple baselines, Ridge regression, Random Forest, XGBoost, a neural network (MLP) and a two-step model that predicts run time first.</li>
+<li><strong>Three tests:</strong> unseen jobs (A), unseen model families (B) and unseen model variants (C).</li>
+<li><strong>Fair comparison:</strong> every method uses the same splits, and results cover five random seeds. In the three tests, settings are tuned on training data only. The study of longer watching times uses fixed settings.</li>
+</ul>
+</section>
+<section>
+<h2>Key results</h2>
+<h3>Learned models beat the simple rule on familiar work</h3>
+<p>Average error per job in kWh, mean ± standard deviation over five seeds. Lower is better.</p>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Method</th><th scope="col">Unseen jobs (A)</th><th scope="col">Unseen variants (C)</th><th scope="col">Unseen families (B)</th></tr></thead>
+<tbody>
+<tr><td>Early-power rule</td><td>1.18 ± 0.000</td><td>1.45 ± 0.043</td><td>1.38 ± 0.000</td></tr>
+<tr><td>Ridge</td><td>1.04 ± 0.002</td><td>1.26 ± 0.129</td><td>1.27 ± 0.001</td></tr>
+<tr><td>Random Forest</td><td>0.87 ± 0.009</td><td>1.02 ± 0.040</td><td>1.13 ± 0.009</td></tr>
+<tr><td>XGBoost</td><td>0.87 ± 0.012</td><td>1.01 ± 0.028</td><td>1.12 ± 0.008</td></tr>
+<tr><td>MLP</td><td>0.88 ± 0.007</td><td>1.02 ± 0.027</td><td>1.17 ± 0.028</td></tr>
+<tr><td>Two-step</td><td>0.88 ± 0.009</td><td>1.20 ± 0.103</td><td>1.34 ± 0.045</td></tr>
+</tbody></table></div>
+<p>On unseen families the average percentage error of XGBoost is 143.1%, against 115.5% for the early-power rule. New types of work need care.</p>
+<h3>Run time is the hard part</h3>
+<figure><img class="small" src="diagnostic.png" alt="Error of the early-power rule: 99.0% as used, 102.2% when told the later power, 4.1% when told the run time"><figcaption>If the simple rule knew how long a job would run, its error would fall from 99.0% to 4.1%. Knowing the later power does not help.</figcaption></figure>
+<h3>Groups of familiar jobs are predictable enough to size solar</h3>
+<figure><img class="small" src="fleet.png" alt="Share of simulations within 5% of the right solar size, rising with jobs per day"><figcaption>At 50 familiar jobs a day, XGBoost gives a solar size within 5% of the reference in 99% of simulations.</figcaption></figure>
+<h3>Watching longer adds little</h3>
+<p>On the same 1,485 jobs, the XGBoost error is 1.094 kWh after 10 minutes and 1.083 kWh after three hours. That gain is not statistically reliable. The two-step model gains about 2% at 30 and 60 minutes.</p>
+</section>
+<section>
+<h2>What this does not show</h2>
+<ul>
+<li>The data comes from one training campaign on one system.</li>
+<li>Solar sizes match average daily energy only. There is no battery, night-time or hourly design.</li>
+<li>We do not forecast a whole data center, and we do not claim energy savings.</li>
+</ul>
+</section>
+</main>
+<footer class="wrap">Applied Machine Learning (MEAI502), Effat University. Data: MIT SuperCloud dataset, CC BY-NC-ND 4.0; only aggregate results are shown here. AI tools assisted with this project, as declared in the paper.</footer>
+</body>
+</html>
